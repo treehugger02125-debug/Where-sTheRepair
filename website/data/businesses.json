@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Genius Planet",
+    "category": "Phone Repair",
+    "phone": "617-282-1617",
+    "address": "248 Bowdoin St, Boston, MA 02122",
+    "city": "Boston"
+  },
+  {
+    "name": "Summit Electronics",
+    "category": "Computer, Laptop and Console Repair",
+    "phone": "617-265-6601",
+    "email": "sales@summitsell.com",
+    "address": "247 Talbot Ave, Boston, MA 02124",
+    "city": "Boston"
+  }
+]
