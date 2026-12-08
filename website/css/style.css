@@ -1,13 +1,22 @@
-/* RepairWhere - Main Stylesheet */
+* {
+    box-sizing: border-box;
+}
 
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
-    background-color: #f5f7fa;
-    color: #333;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #222;
+    text-align: center;
 }
 
 h1 {
-    color: #1d3557;
+    color: #1769aa;
+    font-size: 36px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
 }
