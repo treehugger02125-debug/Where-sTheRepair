@@ -1,3 +1,4 @@
-// RepairWhere - Main JavaScript
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("RepairWhere website is running!");
 
-console.log("RepairWhere website loaded successfully!");
+});
