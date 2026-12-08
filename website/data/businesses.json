@@ -1,17 +1,49 @@
 [
   {
-    "name": "Genius Planet",
-    "category": "Phone Repair",
+    "business_id": "GP001",
+    "business_name": "Genius Planet",
+    "city": "Boston",
+    "state": "MA",
+    "zip_code": "02122",
+    "street_address": "248 Bowdoin St",
     "phone": "617-282-1617",
-    "address": "248 Bowdoin St, Boston, MA 02122",
-    "city": "Boston"
+    "website": "",
+    "repair_categories": ["Phones"],
+    "brands_serviced": [],
+    "repair_specialities": ["Phone repair"],
+    "pricing_information": "",
+    "warranty_information": "",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-07",
+    "source": "Google Maps"
   },
   {
-    "name": "Summit Electronics",
-    "category": "Computer, Laptop and Console Repair",
+    "business_id": "SE001",
+    "business_name": "Summit Electronics",
+    "city": "Boston",
+    "state": "MA",
+    "zip_code": "02124",
+    "street_address": "247 Talbot Ave",
     "phone": "617-265-6601",
+    "website": "https://summitsell.com",
     "email": "sales@summitsell.com",
-    "address": "247 Talbot Ave, Boston, MA 02124",
-    "city": "Boston"
+    "repair_categories": [
+      "Computers",
+      "Computer parts",
+      "Laptops",
+      "Consoles"
+    ],
+    "brands_serviced": [],
+    "repair_specialities": [
+      "Console repair",
+      "Computer repair",
+      "Laptop repair",
+      "Computer part repair"
+    ],
+    "pricing_information": "",
+    "warranty_information": "",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-07",
+    "source": "SummitSell.com"
   }
 ]
