@@ -1,18 +1,7 @@
-
 [
-  {
-    "category": "Computers"
-  },
-  {
-    "category": "Computer parts"
-  },
-  {
-    "category": "Phones"
-  },
-  {
-    "category": "Laptops"
-  },
-  {
-    "category": "Consoles"
-  }
+  {"category": "Computers"},
+  {"category": "Computer parts"},
+  {"category": "Phones"},
+  {"category": "Laptops"},
+  {"category": "Consoles"}
 ]
