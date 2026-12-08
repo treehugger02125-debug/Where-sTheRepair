@@ -8,8 +8,40 @@
 </head>
 <body>
 
-    <h1>Welcome to RepairWhere</h1>
-    <p>Find the right repair. Make extending your products easier.</p>
+    <header>
+        <h1>RepairWhere</h1>
+        <p>Find the right repair. Make extending your products easier.</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <h2>Find a Repair Shop</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by business name or city..."
+            >
+
+            <select id="categoryFilter">
+                <option value="">All Repair Categories</option>
+                <option value="Computers">Computers</option>
+                <option value="Computer parts">Computer parts</option>
+                <option value="Phones">Phones</option>
+                <option value="Laptops">Laptops</option>
+                <option value="Consoles">Consoles</option>
+            </select>
+
+            <button id="searchButton">Search</button>
+        </section>
+
+        <section class="results-section">
+            <h2>Repair Businesses</h2>
+            <div id="businessResults">
+                <p>Loading repair businesses...</p>
+            </div>
+        </section>
+    </main>
 
     <script src="js/script.js"></script>
 </body>
