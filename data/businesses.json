@@ -158,24 +158,34 @@
     "last_reviewed": "2026-12-09",
     "source": "Official Boston location page: https://fixnrepair.org/boston/. Phone number requires confirmation."
   },
-  {
-    "business_id": "SCT001",
-    "business_name": "Sanchez Computer Tech",
-    "city": "Boston",
-    "state": "MA",
-    "zip_code": "02119",
-    "street_address": "1951 Columbus Ave",
-    "phone": "617-522-2027",
-    "website": "",
-    "repair_categories": [],
-    "brands_serviced": [],
-    "repair_specialities": [
-      "Technology repair; specific services need confirmation."
-    ],
-    "pricing_information": "",
-    "warranty_information": "",
-    "verification_status": "Needs review",
-    "last_reviewed": "2026-12-09",
-    "source": "Egleston Square community business listing: https://egleston.brightrtravel.com/places/sanchez-computer-tech"
-  }
-]
+ {
+  "business_id": "SCT001",
+  "business_name": "Sanchez Computer Tech",
+  "city": "Boston",
+  "state": "MA",
+  "zip_code": "02119",
+  "street_address": "1951 Columbus Ave",
+  "phone": "617-522-2027",
+  "website": "",
+  "repair_categories": [
+    "Computers",
+    "Computer parts",
+    "Phones",
+    "Laptops"
+  ],
+  "brands_serviced": [],
+  "repair_specialities": [
+    "Desktop computer repair",
+    "Computer troubleshooting",
+    "Computer hardware and software repair",
+    "Laptop repair",
+    "Laptop upgrades",
+    "Computer parts sourcing and replacement",
+    "Phone repair"
+  ],
+  "pricing_information": "",
+  "warranty_information": "",
+  "verification_status": "Needs review",
+  "last_reviewed": "2026-12-09",
+  "source": "Google Business Profile reviews and third-party business directories"
+}
