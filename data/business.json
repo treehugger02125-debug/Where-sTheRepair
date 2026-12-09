@@ -45,5 +45,137 @@
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-07",
     "source": "SummitSell.com"
+  },
+  {
+    "business_id": "IFW001",
+    "business_name": "iFix Phones",
+    "city": "Waltham",
+    "state": "MA",
+    "zip_code": "02453",
+    "street_address": "580 Moody St #4",
+    "phone": "857-930-8880",
+    "website": "https://www.ifixphoneswaltham.com/",
+    "email": "info@ifixphoneswaltham.com",
+    "repair_categories": [
+      "Phones",
+      "Computers",
+      "Laptops",
+      "Consoles"
+    ],
+    "brands_serviced": [],
+    "repair_specialities": [
+      "Phone repair",
+      "Tablet repair",
+      "Computer repair",
+      "Laptop repair",
+      "Console repair"
+    ],
+    "pricing_information": "",
+    "warranty_information": "Warranty advertised; duration and terms need confirmation.",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-09",
+    "source": "Official website: https://www.ifixphoneswaltham.com/"
+  },
+  {
+    "business_id": "SC001",
+    "business_name": "Somerville Communications",
+    "city": "Somerville",
+    "state": "MA",
+    "zip_code": "02145",
+    "street_address": "52 Broadway, Suite 1",
+    "phone": "617-764-5267",
+    "website": "https://somervillecommunications.com/",
+    "email": "admin@somervillecommunications.com",
+    "repair_categories": [
+      "Phones"
+    ],
+    "brands_serviced": [
+      "Apple",
+      "Samsung",
+      "Google Pixel",
+      "Motorola",
+      "LG",
+      "OnePlus",
+      "Xiaomi",
+      "Nokia"
+    ],
+    "repair_specialities": [
+      "Phone repair",
+      "Phone diagnostics"
+    ],
+    "pricing_information": "Quotes provided by the business; specific repair prices need confirmation.",
+    "warranty_information": "90-day warranty on parts and labor for repairs.",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-09",
+    "source": "Official website: https://somervillecommunications.com/"
+  },
+  {
+    "business_id": "FNR001",
+    "business_name": "Fix 'N Repair",
+    "city": "Boston",
+    "state": "MA",
+    "zip_code": "02118",
+    "street_address": "169B W Springfield St",
+    "phone": "",
+    "website": "https://fixnrepair.org/boston/",
+    "repair_categories": [
+      "Phones",
+      "Laptops",
+      "Consoles"
+    ],
+    "brands_serviced": [
+      "Apple",
+      "Samsung",
+      "Google Pixel",
+      "Motorola",
+      "OnePlus",
+      "Microsoft",
+      "Dell",
+      "HP",
+      "Lenovo",
+      "Asus",
+      "Sony",
+      "Microsoft Xbox",
+      "Nintendo"
+    ],
+    "repair_specialities": [
+      "Phone screen replacement",
+      "Phone battery replacement",
+      "Charging port repair",
+      "Laptop repair",
+      "MacBook repair",
+      "PS5 HDMI port replacement",
+      "Xbox HDMI port replacement",
+      "Console repair",
+      "Microsoldering",
+      "Motherboard repair",
+      "Data recovery",
+      "Water damage repair"
+    ],
+    "pricing_information": "Published examples: iPhone screens from $79; iPhone batteries $69-$139; charging port cleaning $30; PS5 and Xbox HDMI port replacement $149. Other repairs require a quote. Free in-store diagnostics advertised.",
+    "warranty_information": "Lifetime warranty on screen repairs; 90-day warranty on many other repairs.",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-09",
+    "source": "Official Boston location page: https://fixnrepair.org/boston/. Phone number requires confirmation."
+  },
+  {
+    "business_id": "SCT001",
+    "business_name": "Sanchez Computer Tech",
+    "city": "Boston",
+    "state": "MA",
+    "zip_code": "02119",
+    "street_address": "1951 Columbus Ave",
+    "phone": "617-522-2027",
+    "website": "",
+    "repair_categories": [],
+    "brands_serviced": [],
+    "repair_specialities": [
+      "Technology repair; specific services need confirmation."
+    ],
+    "pricing_information": "",
+    "warranty_information": "",
+    "verification_status": "Needs review",
+    "last_reviewed": "2026-12-09",
+    "source": "Egleston Square community business listing: https://egleston.brightrtravel.com/places/sanchez-computer-tech"
   }
 ]
