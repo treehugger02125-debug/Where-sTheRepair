@@ -74,9 +74,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const filteredBusinesses = businesses.filter(business => {
             const matchesSearch =
-                business.business_name.toLowerCase().includes(searchTerm) ||
-                business.city.toLowerCase().includes(searchTerm);
-
+    business.business_name.toLowerCase().includes(searchTerm) ||
+    business.city.toLowerCase().includes(searchTerm) ||
+    String(business.zip_code || "").includes(searchTerm);
             const matchesCategory =
                 selectedCategory === "" ||
                 business.repair_categories.includes(selectedCategory);
