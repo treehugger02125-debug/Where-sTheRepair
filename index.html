@@ -1,48 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RepairWhere</title>
+    <meta name="description" content="Find electronics repair specialists near you. Repair your devices, extend their lifespan, and reduce electronic waste.">
+    <title>RepairWhere | Find Electronics Repair</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-    <header>
-        <h1>RepairWhere</h1>
-        <p>Find the right repair. Make extending your products easier.</p>
+    <header class="site-header">
+        <a class="logo" href="index.html">RepairWhere</a>
+        <p>Find a repair. Keep it in use.</p>
     </header>
 
     <main>
-        <section class="search-section">
-            <h2>Find a Repair Shop</h2>
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search by business name or city..."
-            >
-
-            <select id="categoryFilter">
-                <option value="">All Repair Categories</option>
-                <option value="Computers">Computers</option>
-                <option value="Computer parts">Computer parts</option>
-                <option value="Phones">Phones</option>
-                <option value="Laptops">Laptops</option>
-                <option value="Consoles">Consoles</option>
-            </select>
-
-            <button id="searchButton">Search</button>
+        <section class="hero">
+            <p class="eyebrow">REPAIR INSTEAD OF REPLACE</p>
+            <h1>Give your electronics a longer life.</h1>
+            <p class="hero-description">
+                Find repair businesses that offer the services you need.
+                Compare your options and get your device back in use.
+            </p>
         </section>
 
-        <section class="results-section">
-            <h2>Repair Businesses</h2>
-            <div id="businessResults">
+        <section class="finder" aria-labelledby="finder-title">
+            <h2 id="finder-title">Find your repair specialist</h2>
+            <p class="section-intro">
+                Choose one or more filters. Leave a filter blank to see all options.
+            </p>
+
+            <form id="repairFinder">
+                <div class="filter-grid">
+                    <div class="field">
+                        <label for="categoryFilter">1. Repair category</label>
+                        <select id="categoryFilter">
+                            <option value="">All repair categories</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Computer parts">Computer parts</option>
+                            <option value="Phones">Phones</option>
+                            <option value="Laptops">Laptops</option>
+                            <option value="Consoles">Consoles</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="repairTypeFilter">2. Specific repair</label>
+                        <select id="repairTypeFilter">
+                            <option value="">All repair services</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="cityFilter">3. City or town</label>
+                        <select id="cityFilter">
+                            <option value="">All locations</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="zipFilter">4. ZIP code</label>
+                        <input
+                            id="zipFilter"
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="5"
+                            pattern="[0-9]{5}"
+                            placeholder="e.g. 02119"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="brandFilter">5. Device brand</label>
+                        <select id="brandFilter">
+                            <option value="">All brands</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="businessSearch">6. Business or keyword</label>
+                        <input
+                            id="businessSearch"
+                            type="search"
+                            placeholder="Business name or repair details"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Find repair shops
+                    </button>
+                    <button type="reset" id="resetFilters" class="secondary-button">
+                        Clear filters
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+            <div class="results-heading">
+                <div>
+                    <h2 id="results-title">Repair businesses</h2>
+                    <p id="resultCount" aria-live="polite">Loading businesses...</p>
+                </div>
+            </div>
+
+            <div id="businessResults" class="business-grid" aria-live="polite">
                 <p>Loading repair businesses...</p>
             </div>
         </section>
+
+        <section class="impact-section">
+            <h2>Repair more. Waste less.</h2>
+            <p>
+                Repairing electronics can help extend product lifespans and
+                reduce unnecessary replacement. Find a local repair specialist
+                and give your device another chance.
+            </p>
+        </section>
     </main>
+
+    <footer>
+        <p>RepairWhere — Helping make electronics repair easier to find.</p>
+    </footer>
 
     <script src="js/script.js"></script>
 </body>
 </html>
+
