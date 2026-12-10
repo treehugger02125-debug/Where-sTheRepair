@@ -160,7 +160,7 @@
     "warranty_information": "Lifetime warranty on screen repairs; 90-day warranty on many other repairs.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official Boston location page: https://fixnrepair.org/boston/. Phone number requires confirmation."
+    "source": "Official Boston location page: https://fixnrepair.org/boston/ lists (857) 256-1999; the locations directory lists (857) 767-9692. Phone left blank pending confirmation."
   },
   {
     "business_id": "SCT001",
@@ -233,7 +233,7 @@
       "HDMI port repair"
     ],
     "pricing_information": "Same-day service available for many common repairs; exact pricing depends on device and repair.",
-    "warranty_information": "Limited lifetime warranty advertised for qualifying repairs; confirm terms with the shop.",
+    "warranty_information": "Limited lifetime warranty advertised by CPR; coverage and exclusions are subject to CPR's published warranty terms.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
     "source": "Official CPR location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900813"
@@ -256,7 +256,15 @@
     "brands_serviced": [
       "Apple",
       "Samsung",
-      "Google Pixel"
+      "Google Pixel",
+      "Dell",
+      "HP",
+      "Lenovo",
+      "Acer",
+      "Chromebook",
+      "Microsoft Xbox",
+      "Sony PlayStation",
+      "Nintendo"
     ],
     "repair_specialities": [
       "Phone repair",
@@ -268,10 +276,10 @@
       "Game console repair"
     ],
     "pricing_information": "Same-day service available for many common repairs; exact pricing depends on device and repair.",
-    "warranty_information": "",
+    "warranty_information": "Limited lifetime warranty advertised by CPR; coverage and exclusions are subject to CPR's published warranty terms.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official CPR location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900812"
+    "source": "Official CPR Boston Downtown location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900812"
   },
   {
     "business_id": "UBF001",
@@ -322,14 +330,12 @@
     "repair_categories": [
       "Phones",
       "Computers",
-      "Laptops",
       "Consoles"
     ],
     "brands_serviced": [
       "Apple",
       "Samsung",
-      "Google Pixel",
-      "Sony",
+      "Sony PlayStation",
       "Microsoft Xbox"
     ],
     "repair_specialities": [
@@ -345,11 +351,11 @@
       "Controller drift repair",
       "Console maintenance"
     ],
-    "pricing_information": "Published examples: phone screens from $120; PS5 HDMI port $120; Xbox HDMI port $140; console maintenance $90; controller drift $40. Confirm model-specific pricing.",
+    "pricing_information": "Published examples: iPhone screens from $120 (generic) or $180 (Soft OLED); PS5 HDMI repair $120; Xbox HDMI repair $140. Confirm model-specific pricing.",
     "warranty_information": "30-day warranty advertised on premium-quality parts; specific repair coverage varies.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://celltronicboston.com/"
+    "source": "Official homepage and location page: https://celltronicboston.com/ and https://celltronicboston.com/location. Some secondary pages show different contact numbers; main homepage/location page list 857-201-3000."
   },
   {
     "business_id": "MTELO001",
@@ -542,7 +548,7 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website (currently rebuilding booking site; states shop is open): https://www.ifixonwheelz.com/"
+    "source": "Official website: https://www.ifixonwheelz.com/ lists (706) 399-9993 and says the shop is open; a local business listing shows a different number, so confirm directly."
   },
   {
     "business_id": "TECHR001",
@@ -555,7 +561,6 @@
     "website": "https://techrescue.com/",
     "repair_categories": [
       "Phones",
-      "Computers",
       "Laptops"
     ],
     "brands_serviced": [
@@ -581,7 +586,7 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://techrescue.com/"
+    "source": "Official TechRescue website (devices, hours and location): https://techrescue.com/"
   },
   {
     "business_id": "TEX001",
@@ -685,27 +690,33 @@
     "source": "Harvard Square Business Association listing and local business directory: https://harvardsquare.com/places/boston-iphone-repair-llc/"
   },
   {
-    "business_id": "GAD001",
-    "business_name": "Gadget Street",
+    "business_id": "REPD001",
+    "business_name": "Replay'd",
     "city": "Boston",
     "state": "MA",
-    "zip_code": "02109",
-    "street_address": "200 N Market St",
-    "phone": "",
-    "website": "",
+    "zip_code": "02134",
+    "street_address": "252 Brighton Ave",
+    "phone": "617-202-5817",
+    "website": "https://replayd.com/",
     "repair_categories": [
-      "Phones"
+      "Phones",
+      "Computers",
+      "Laptops",
+      "Consoles"
     ],
     "brands_serviced": [],
     "repair_specialities": [
-      "Phone repair",
-      "iPad repair"
+      "Cell phone repair",
+      "Computer repair",
+      "Laptop repair",
+      "Game console repair",
+      "Video game console repair"
     ],
     "pricing_information": "",
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Local business listing and customer review summaries; phone numbers conflict across directories, so left blank pending confirmation."
+    "source": "Official website and repair page: https://replayd.com/ and https://replayd.com/repairs. Official site lists address, phone and phone/computer/console repair services."
   },
   {
     "business_id": "FNRWT001",
