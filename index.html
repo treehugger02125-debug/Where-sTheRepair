@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Find electronics repair specialists near you. Repair your devices, extend their lifespan, and reduce electronic waste.">
+    <meta name="description" content="Find electronics repair specialists near you. Compare repair services, find compatible specialists, extend device lifespans, and reduce electronic waste.">
+    <meta name="theme-color" content="#103d2b">
     <title>RepairWhere | Find Electronics Repair</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <header class="site-header">
         <a class="logo" href="index.html">RepairWhere</a>
@@ -19,47 +21,67 @@
             <p class="eyebrow">REPAIR INSTEAD OF REPLACE</p>
             <h1>Give your electronics a longer life.</h1>
             <p class="hero-description">
-                Find repair businesses that offer the services you need.
-                Compare your options and get your device back in use.
+                Find repair specialists based on your device, manufacturer,
+                repair needs, and location. Make a more informed repair decision.
             </p>
         </section>
 
         <section class="finder" aria-labelledby="finder-title">
             <h2 id="finder-title">Find your repair specialist</h2>
             <p class="section-intro">
-                Choose one or more filters. Leave a filter blank to see all options.
+                Tell us what needs repairing. We'll organize matching businesses
+                using their listed services and available information.
             </p>
 
             <form id="repairFinder">
                 <div class="filter-grid">
+
                     <div class="field">
-                        <label for="categoryFilter">1. Repair category</label>
+                        <label for="categoryFilter">1. Device category</label>
                         <select id="categoryFilter">
-                            <option value="">All repair categories</option>
-                            <option value="Computers">Computers</option>
-                            <option value="Computer parts">Computer parts</option>
+                            <option value="">All device categories</option>
                             <option value="Phones">Phones</option>
+                            <option value="Tablets">Tablets</option>
+                            <option value="Computers">Desktop computers</option>
                             <option value="Laptops">Laptops</option>
-                            <option value="Consoles">Consoles</option>
+                            <option value="Consoles">Gaming consoles</option>
+                            <option value="Computer parts">Computer parts</option>
                         </select>
                     </div>
 
                     <div class="field">
-                        <label for="repairTypeFilter">2. Specific repair</label>
+                        <label for="brandFilter">2. Manufacturer</label>
+                        <select id="brandFilter" disabled>
+                            <option value="">Select a device category first</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="modelFilter">3. Device model</label>
+                        <input
+                            id="modelFilter"
+                            type="text"
+                            placeholder="e.g. iPhone 15, Galaxy S24"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="repairTypeFilter">4. Repair needed</label>
                         <select id="repairTypeFilter">
                             <option value="">All repair services</option>
                         </select>
                     </div>
 
                     <div class="field">
-                        <label for="cityFilter">3. City or town</label>
+                        <label for="cityFilter">5. City or town</label>
                         <select id="cityFilter">
                             <option value="">All locations</option>
                         </select>
                     </div>
 
                     <div class="field">
-                        <label for="zipFilter">4. ZIP code</label>
+                        <label for="zipFilter">6. ZIP code</label>
                         <input
                             id="zipFilter"
                             type="text"
@@ -71,14 +93,7 @@
                     </div>
 
                     <div class="field">
-                        <label for="brandFilter">5. Device brand</label>
-                        <select id="brandFilter">
-                            <option value="">All brands</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="businessSearch">6. Business or keyword</label>
+                        <label for="businessSearch">7. Additional keywords</label>
                         <input
                             id="businessSearch"
                             type="search"
@@ -91,18 +106,27 @@
                     <button type="submit" class="primary-button">
                         Find repair shops
                     </button>
+
                     <button type="reset" id="resetFilters" class="secondary-button">
                         Clear filters
                     </button>
                 </div>
             </form>
+
+            <p class="search-note">
+                Model-specific compatibility is not yet independently documented
+                in every listing. Contact a repair shop to confirm compatibility
+                before arranging a repair.
+            </p>
         </section>
 
         <section class="results-section" aria-labelledby="results-title">
             <div class="results-heading">
                 <div>
-                    <h2 id="results-title">Repair businesses</h2>
-                    <p id="resultCount" aria-live="polite">Loading businesses...</p>
+                    <h2 id="results-title">Recommended repair businesses</h2>
+                    <p id="resultCount" aria-live="polite">
+                        Loading businesses...
+                    </p>
                 </div>
             </div>
 
@@ -128,4 +152,3 @@
     <script src="js/script.js"></script>
 </body>
 </html>
-
