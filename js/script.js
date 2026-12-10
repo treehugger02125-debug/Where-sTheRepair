@@ -160,17 +160,41 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    function populateManufacturers() {
-        const category = categoryFilter.value;
-        const options = manufacturerOptions[category] || [];
+   function populateManufacturers() {
+    const category = categoryFilter.value;
 
-        addOptions(
-            brandFilter,
-            options,
-            category ? "All manufacturers" : "Select a device category first"
-        );
+    // Find manufacturer options for the selected category
+    const matchingCategory = Object.keys(manufacturerOptions).find(
+        key => normalize(key) === normalize(category)
+    );
 
-        brandFilter.disabled = !category;
+    const options = matchingCategory
+        ? manufacturerOptions[matchingCategory]
+        : [];
+
+    // Rebuild the manufacturer dropdown
+    brandFilter.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = category
+        ? "All manufacturers"
+        : "Select a device category first";
+
+    brandFilter.appendChild(defaultOption);
+
+    options.forEach(manufacturer => {
+        const option = document.createElement("option");
+        option.value = manufacturer;
+        option.textContent = manufacturer;
+        brandFilter.appendChild(option);
+    });
+
+    // Explicitly enable the dropdown
+    brandFilter.disabled = false;
+    brandFilter.removeAttribute("disabled");
+    brandFilter.style.pointerEvents = "auto";
+}
     }
 
     function populateLocations() {
