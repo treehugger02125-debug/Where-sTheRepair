@@ -4,12 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const form = document.getElementById("repairFinder");
     const categoryFilter = document.getElementById("categoryFilter");
+    const brandFilter = document.getElementById("brandFilter");
+    const modelFilter = document.getElementById("modelFilter");
     const repairTypeFilter = document.getElementById("repairTypeFilter");
     const cityFilter = document.getElementById("cityFilter");
     const zipFilter = document.getElementById("zipFilter");
-    const brandFilter = document.getElementById("brandFilter");
     const businessSearch = document.getElementById("businessSearch");
-    const resetButton = document.getElementById("resetFilters");
     const resultsContainer = document.getElementById("businessResults");
     const resultCount = document.getElementById("resultCount");
 
@@ -18,10 +18,64 @@ document.addEventListener("DOMContentLoaded", () => {
     const clean = value => String(value ?? "").trim();
 
     const normalize = value =>
-        clean(value).toLocaleLowerCase();
+        clean(value)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
 
     const asArray = value =>
         Array.isArray(value) ? value : [];
+
+    const manufacturerOptions = {
+        Phones: [
+            "Apple", "Samsung", "Google Pixel", "Motorola",
+            "OnePlus", "LG", "Xiaomi", "Nokia", "HTC"
+        ],
+        Tablets: [
+            "Apple", "Samsung", "Lenovo", "Amazon", "Microsoft"
+        ],
+        Computers: [
+            "Apple", "Dell", "HP", "Lenovo", "ASUS",
+            "Acer", "Microsoft"
+        ],
+        Laptops: [
+            "Apple", "Dell", "HP", "Lenovo", "ASUS",
+            "Acer", "Microsoft", "Toshiba"
+        ],
+        Consoles: [
+            "Sony PlayStation", "Microsoft Xbox", "Nintendo", "Valve"
+        ],
+        "Computer parts": [
+            "Dell", "HP", "Lenovo", "ASUS", "Acer",
+            "Intel", "AMD", "NVIDIA"
+        ]
+    };
+
+    const brandAliases = {
+        "google": ["google", "google pixel"],
+        "google pixel": ["google", "google pixel"],
+        "sony playstation": ["sony", "sony playstation", "playstation"],
+        "microsoft xbox": ["microsoft", "microsoft xbox", "xbox"],
+        "asus": ["asus"],
+        "apple": ["apple"],
+        "samsung": ["samsung"]
+    };
+
+    function brandMatches(selectedBrand, listedBrands) {
+        const selected = normalize(selectedBrand);
+
+        const aliases = brandAliases[selected] || [selected];
+
+        return listedBrands.some(listed => {
+            const normalizedListed = normalize(listed);
+
+            return aliases.some(alias =>
+                normalizedListed === alias ||
+                normalizedListed.includes(alias) ||
+                alias.includes(normalizedListed)
+            );
+        });
+    }
 
     function uniqueSorted(values) {
         const unique = new Map();
@@ -31,7 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
             .filter(Boolean)
             .forEach(value => {
                 const key = normalize(value);
-                if (!unique.has(key)) unique.set(key, value);
+
+                if (!unique.has(key)) {
+                    unique.set(key, value);
+                }
             });
 
         return [...unique.values()].sort((a, b) =>
@@ -42,10 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function addOptions(select, values, placeholder) {
         select.replaceChildren();
 
-        const firstOption = document.createElement("option");
-        firstOption.value = "";
-        firstOption.textContent = placeholder;
-        select.appendChild(firstOption);
+        const first = document.createElement("option");
+        first.value = "";
+        first.textContent = placeholder;
+        select.appendChild(first);
 
         uniqueSorted(values).forEach(value => {
             const option = document.createElement("option");
@@ -55,39 +112,129 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function populateLocationAndBrandFilters() {
+    function businessSupportsCategory(business, category) {
+        if (!category) return true;
+
+        const categories = asArray(business.repair_categories)
+            .map(normalize);
+
+        const services = asArray(business.repair_specialities)
+            .map(normalize);
+
+        const categoryRules = {
+            Phones: {
+                categories: ["phones"],
+                services: ["phone", "smartphone", "iphone"]
+            },
+            Tablets: {
+                categories: ["tablets"],
+                services: ["tablet", "ipad"]
+            },
+            Computers: {
+                categories: ["computers"],
+                services: ["computer", "desktop", "motherboard"]
+            },
+            Laptops: {
+                categories: ["laptops"],
+                services: ["laptop", "macbook"]
+            },
+            Consoles: {
+                categories: ["consoles"],
+                services: ["console", "playstation", "xbox", "nintendo"]
+            },
+            "Computer parts": {
+                categories: ["computer parts"],
+                services: ["computer part", "hardware", "upgrade"]
+            }
+        };
+
+        const rule = categoryRules[category];
+
+        if (!rule) return true;
+
+        return (
+            rule.categories.some(item => categories.includes(item)) ||
+            rule.services.some(term =>
+                services.some(service => service.includes(term))
+            )
+        );
+    }
+
+    function populateManufacturers() {
+        const category = categoryFilter.value;
+        const options = manufacturerOptions[category] || [];
+
+        addOptions(
+            brandFilter,
+            options,
+            category ? "All manufacturers" : "Select a device category first"
+        );
+
+        brandFilter.disabled = !category;
+    }
+
+    function populateLocations() {
         addOptions(
             cityFilter,
             businesses.map(business => business.city),
             "All locations"
         );
+    }
 
-        addOptions(
-            brandFilter,
-            businesses.flatMap(business =>
-                asArray(business.brands_serviced)
-            ),
-            "All brands"
-        );
+    function serviceFamily(value) {
+        const text = normalize(value);
+
+        const families = [
+            ["screen", "display"],
+            ["battery"],
+            ["charging", "charge port"],
+            ["water damage", "liquid damage"],
+            ["data recovery", "data retrieval"],
+            ["console", "playstation", "xbox", "nintendo"],
+            ["laptop", "macbook"],
+            ["computer", "desktop", "pc"],
+            ["tablet", "ipad"],
+            ["phone", "smartphone", "iphone"],
+            ["hdmi"],
+            ["motherboard", "microsoldering"],
+            ["keyboard"],
+            ["camera"],
+            ["software", "virus", "malware"]
+        ];
+
+        return families.find(family =>
+            family.some(term => text.includes(term))
+        ) || [text];
+    }
+
+    function servicesMatch(selectedService, listedServices) {
+        const selected = normalize(selectedService);
+
+        return listedServices.some(service => {
+            const listed = normalize(service);
+
+            if (listed === selected) return true;
+
+            const selectedFamily = serviceFamily(selected);
+            const listedFamily = serviceFamily(listed);
+
+            return selectedFamily.some(term =>
+                listedFamily.includes(term)
+            );
+        });
     }
 
     function populateRepairTypes() {
-        const selectedCategory = categoryFilter.value;
+        const category = categoryFilter.value;
+        const previousValue = repairTypeFilter.value;
 
-        const relevantBusinesses = selectedCategory
-            ? businesses.filter(business =>
-                asArray(business.repair_categories).some(
-                    category =>
-                        normalize(category) === normalize(selectedCategory)
-                )
-            )
-            : businesses;
+        const relevantBusinesses = businesses.filter(business =>
+            businessSupportsCategory(business, category)
+        );
 
         const services = relevantBusinesses.flatMap(business =>
             asArray(business.repair_specialities)
         );
-
-        const previousValue = repairTypeFilter.value;
 
         addOptions(
             repairTypeFilter,
@@ -95,84 +242,13 @@ document.addEventListener("DOMContentLoaded", () => {
             "All repair services"
         );
 
-        const stillAvailable = [...repairTypeFilter.options].some(
-            option => normalize(option.value) === normalize(previousValue)
+        const stillAvailable = [...repairTypeFilter.options].some(option =>
+            normalize(option.value) === normalize(previousValue)
         );
 
         if (stillAvailable && previousValue) {
             repairTypeFilter.value = previousValue;
         }
-    }
-
-    function matchesFilters(business) {
-        const selectedCategory = normalize(categoryFilter.value);
-        const selectedRepair = normalize(repairTypeFilter.value);
-        const selectedCity = normalize(cityFilter.value);
-        const selectedZip = clean(zipFilter.value);
-        const selectedBrand = normalize(brandFilter.value);
-
-        const categories = asArray(business.repair_categories);
-        const services = asArray(business.repair_specialities);
-        const brands = asArray(business.brands_serviced);
-
-        const matchesCategory =
-            !selectedCategory ||
-            categories.some(item =>
-                normalize(item) === selectedCategory
-            );
-
-        const matchesRepair =
-            !selectedRepair ||
-            services.some(item =>
-                normalize(item) === selectedRepair
-            );
-
-        const matchesCity =
-            !selectedCity ||
-            normalize(business.city) === selectedCity;
-
-        const businessZip = clean(business.zip_code);
-        const matchesZip =
-            !selectedZip ||
-            businessZip === selectedZip;
-
-        const matchesBrand =
-            !selectedBrand ||
-            brands.some(item =>
-                normalize(item) === selectedBrand
-            );
-
-        // Search across multiple business fields.
-        // Every search word must appear somewhere in the record.
-        const searchText = [
-            business.business_name,
-            business.city,
-            business.state,
-            business.zip_code,
-            business.street_address,
-            business.phone,
-            business.email,
-            ...categories,
-            ...services,
-            ...brands
-        ].map(normalize).join(" ");
-
-        const searchWords = normalize(businessSearch.value)
-            .split(/\s+/)
-            .filter(Boolean);
-
-        const matchesKeywords = searchWords.every(word =>
-            searchText.includes(word)
-        );
-
-        return (
-            matchesCategory &&
-            matchesRepair &&
-            matchesCity &&
-            matchesZip &&
-            matchesBrand &&
-            matchesKeywords
-        );
     }
 
     function createElement(tag, className, text) {
@@ -190,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const paragraph = createElement("p", "business-detail");
         const strong = createElement("strong", "", `${label}: `);
+
         paragraph.append(strong, document.createTextNode(safeValue));
         card.appendChild(paragraph);
     }
@@ -197,11 +274,123 @@ document.addEventListener("DOMContentLoaded", () => {
     function addLink(card, label, href) {
         if (!clean(href)) return;
 
-        const link = createElement("a", "business-link", label);
-        link.href = href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.appendChild(link);
+        try {
+            const parsed = new URL(href);
+
+            if (!["https:", "http:"].includes(parsed.protocol)) return;
+
+            const link = createElement("a", "business-link", label);
+            link.href = parsed.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.appendChild(link);
+        } catch {
+            // Ignore invalid website addresses.
+        }
+    }
+
+    function getBrandStatus(business, selectedBrand) {
+        if (!selectedBrand) return "";
+
+        const brands = asArray(business.brands_serviced);
+
+        if (brands.length === 0) {
+            return "Brand coverage not documented";
+        }
+
+        if (brandMatches(selectedBrand, brands)) {
+            return "Manufacturer listed";
+        }
+
+        return "Manufacturer not listed — confirm with shop";
+    }
+
+    function scoreBusiness(business) {
+        let score = 0;
+
+        const category = categoryFilter.value;
+        const repair = repairTypeFilter.value;
+        const brand = brandFilter.value;
+
+        const categories = asArray(business.repair_categories);
+        const services = asArray(business.repair_specialities);
+        const brands = asArray(business.brands_serviced);
+
+        if (category && businessSupportsCategory(business, category)) {
+            score += 30;
+        }
+
+        if (repair && servicesMatch(repair, services)) {
+            score += 35;
+        }
+
+        if (brand) {
+            if (brands.length === 0) {
+                score += 5;
+            } else if (brandMatches(brand, brands)) {
+                score += 25;
+            } else {
+                score -= 10;
+            }
+        }
+
+        if (clean(business.verification_status).toLowerCase() === "verified") {
+            score += 10;
+        }
+
+        if (clean(business.website)) {
+            score += 2;
+        }
+
+        return score;
+    }
+
+    function matchesFilters(business) {
+        const category = categoryFilter.value;
+        const repair = repairTypeFilter.value;
+        const city = normalize(cityFilter.value);
+        const zip = clean(zipFilter.value);
+
+        if (!businessSupportsCategory(business, category)) {
+            return false;
+        }
+
+        if (
+            repair &&
+            !servicesMatch(repair, asArray(business.repair_specialities))
+        ) {
+            return false;
+        }
+
+        if (city && normalize(business.city) !== city) {
+            return false;
+        }
+
+        if (zip && clean(business.zip_code) !== zip) {
+            return false;
+        }
+
+        const searchText = [
+            business.business_name,
+            business.city,
+            business.state,
+            business.zip_code,
+            business.street_address,
+            business.phone,
+            business.email,
+            business.pricing_information,
+            business.warranty_information,
+            ...asArray(business.repair_categories),
+            ...asArray(business.repair_specialities),
+            ...asArray(business.brands_serviced)
+        ].map(normalize).join(" ");
+
+        const words = normalize(businessSearch.value)
+            .split(/\s+/)
+            .filter(Boolean);
+
+        return words.every(word => searchText.includes(word));
     }
 
     function displayBusinesses(list) {
@@ -215,11 +404,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 createElement(
                     "p",
                     "no-results",
-                    "No businesses match all your selected filters. Try removing a filter or broadening your search."
+                    "No businesses match these filters. Try broadening your location or repair selection."
                 )
             );
             return;
         }
+
+        const selectedBrand = brandFilter.value;
+        const selectedModel = clean(modelFilter.value);
 
         list.forEach(business => {
             const card = createElement("article", "business-card");
@@ -227,6 +419,20 @@ document.addEventListener("DOMContentLoaded", () => {
             card.appendChild(
                 createElement("h3", "business-name", business.business_name)
             );
+
+            const status = getBrandStatus(business, selectedBrand);
+
+            if (status) {
+                addDetail(card, "Manufacturer match", status);
+            }
+
+            if (selectedModel) {
+                addDetail(
+                    card,
+                    "Model compatibility",
+                    "Not independently documented — contact the shop to confirm"
+                );
+            }
 
             const addressParts = [
                 business.street_address,
@@ -251,40 +457,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const brands = asArray(business.brands_serviced);
             if (brands.length) {
-                addDetail(card, "Brands", brands.join(", "));
+                addDetail(card, "Listed brands", brands.join(", "));
             }
 
             addDetail(card, "Pricing", business.pricing_information);
             addDetail(card, "Warranty", business.warranty_information);
-            addDetail(card, "Listing status", business.verification_status);
+
+            const verification = clean(business.verification_status) || "Not stated";
+            addDetail(card, "Listing status", verification);
 
             if (business.website) {
-                const website = clean(business.website);
-
-                try {
-                    const parsedUrl = new URL(website);
-
-                    if (["https:", "http:"].includes(parsedUrl.protocol)) {
-                        addLink(card, "Visit business website", parsedUrl.href);
-                    }
-                } catch {
-                    // Don't display an invalid website link.
-                }
+                addLink(card, "Visit business website", business.website);
             }
 
             if (business.phone) {
-                const phoneNumber = clean(business.phone).replace(
-                    /[^0-9+]/g, ""
-                );
+                const phoneNumber = clean(business.phone).replace(/[^0-9+]/g, "");
 
                 if (phoneNumber) {
-                    const phoneLink = createElement(
+                    const link = createElement(
                         "a",
                         "business-link",
                         "Call this business"
                     );
-                    phoneLink.href = `tel:${phoneNumber}`;
-                    card.appendChild(phoneLink);
+
+                    link.href = `tel:${phoneNumber}`;
+                    card.appendChild(link);
                 }
             }
 
@@ -293,19 +490,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function runSearch() {
-        const matches = businesses.filter(matchesFilters);
+        const matches = businesses
+            .filter(matchesFilters)
+            .sort((a, b) => scoreBusiness(b) - scoreBusiness(a));
+
         displayBusinesses(matches);
     }
 
     categoryFilter.addEventListener("change", () => {
+        populateManufacturers();
         populateRepairTypes();
         runSearch();
     });
 
+    brandFilter.addEventListener("change", runSearch);
+    modelFilter.addEventListener("input", runSearch);
     repairTypeFilter.addEventListener("change", runSearch);
     cityFilter.addEventListener("change", runSearch);
     zipFilter.addEventListener("input", runSearch);
-    brandFilter.addEventListener("change", runSearch);
     businessSearch.addEventListener("input", runSearch);
 
     form.addEventListener("submit", event => {
@@ -313,8 +515,9 @@ document.addEventListener("DOMContentLoaded", () => {
         runSearch();
     });
 
-    resetButton.addEventListener("click", () => {
+    form.addEventListener("reset", () => {
         setTimeout(() => {
+            populateManufacturers();
             populateRepairTypes();
             runSearch();
         }, 0);
@@ -325,9 +528,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(DATA_URL);
 
             if (!response.ok) {
-                throw new Error(
-                    `Business database request failed: ${response.status}`
-                );
+                throw new Error(`Database request failed: ${response.status}`);
             }
 
             const data = await response.json();
@@ -337,13 +538,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             businesses = data.filter(business =>
-                business &&
-                clean(business.business_name)
+                business && clean(business.business_name)
             );
 
-            populateLocationAndBrandFilters();
+            populateLocations();
+            populateManufacturers();
             populateRepairTypes();
-            displayBusinesses(businesses);
+            runSearch();
 
         } catch (error) {
             console.error("RepairWhere database error:", error);
