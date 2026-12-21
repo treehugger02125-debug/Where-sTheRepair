@@ -124,15 +124,25 @@
             </p>
         </section>
 
-        <section class="results-section" aria-labelledby="results-title">
-            <div class="results-heading">
-                <div>
-                    <h2 id="results-title">Recommended repair businesses</h2>
-                    <p id="resultCount" aria-live="polite">
-                        Loading businesses...
-                    </p>
-                </div>
-            </div>
+<section class="results-section" aria-labelledby="results-title">
+    <div class="results-heading">
+        <div>
+            <h2 id="results-title">Recommended repair businesses</h2>
+            <p id="resultCount" aria-live="polite">
+                Loading businesses...
+            </p>
+        </div>
+
+        <div class="view-toggle">
+            <button type="button" id="listViewButton" class="primary-button">
+                List View
+            </button>
+
+            <button type="button" id="mapViewButton" class="secondary-button">
+                Map View
+            </button>
+        </div>
+    </div>
 <div id="repairMap" hidden></div>
             
             <div id="businessResults" class="business-grid" aria-live="polite">
