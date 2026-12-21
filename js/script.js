@@ -195,7 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
     brandFilter.removeAttribute("disabled");
     brandFilter.style.pointerEvents = "auto";
 }
-    }
 
     function populateLocations() {
         addOptions(
