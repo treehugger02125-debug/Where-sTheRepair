@@ -6,6 +6,8 @@
     "state": "MA",
     "zip_code": "02122",
     "street_address": "248 Bowdoin St",
+    "latitude": 42.306461,
+"longitude": -71.067078,
     "phone": "617-282-1617",
     "website": "",
     "repair_categories": [
@@ -28,6 +30,8 @@
     "state": "MA",
     "zip_code": "02124",
     "street_address": "247 Talbot Ave",
+    "latitude": 42.291365,
+"longitude": -71.075966,
     "phone": "617-265-6601",
     "website": "https://summitsell.com",
     "email": "sales@summitsell.com",
