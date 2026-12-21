@@ -14,7 +14,115 @@ document.addEventListener("DOMContentLoaded", () => {
     const resultCount = document.getElementById("resultCount");
 
     let businesses = [];
+// REPAIRWHERE INTERACTIVE MAP
 
+const mapContainer = document.getElementById("repairMap");
+const mapViewButton = document.getElementById("mapViewButton");
+const listViewButton = document.getElementById("listViewButton");
+
+let repairMap = null;
+let mapMarkers = null;
+
+function initializeRepairMap() {
+    if (repairMap || !mapContainer || typeof L === "undefined") {
+        return;
+    }
+
+    repairMap = L.map("repairMap").setView(
+        [42.3601, -71.0589],
+        10
+    );
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(repairMap);
+
+    mapMarkers = L.layerGroup().addTo(repairMap);
+}
+
+function updateRepairMap(list) {
+    initializeRepairMap();
+
+    if (!repairMap || !mapMarkers) return;
+
+    mapMarkers.clearLayers();
+
+    const locatedBusinesses = list.filter(business => {
+        const latitude = Number(business.latitude);
+        const longitude = Number(business.longitude);
+
+        return (
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude) &&
+            business.latitude !== "" &&
+            business.longitude !== ""
+        );
+    });
+
+    locatedBusinesses.forEach(business => {
+        const marker = L.marker([
+            Number(business.latitude),
+            Number(business.longitude)
+        ]);
+
+        const popup = document.createElement("div");
+        const name = document.createElement("strong");
+        const address = document.createElement("p");
+
+        name.textContent = business.business_name;
+
+        address.textContent = [
+            business.street_address,
+            business.city,
+            business.state,
+            business.zip_code
+        ].filter(Boolean).join(", ");
+
+        popup.append(name, address);
+        marker.bindPopup(popup);
+        mapMarkers.addLayer(marker);
+    });
+
+    if (locatedBusinesses.length > 0) {
+        const bounds = mapMarkers.getBounds();
+
+        if (bounds.isValid()) {
+            repairMap.fitBounds(bounds, { padding: [35, 35] });
+        }
+    }
+}
+
+function showMapView() {
+    mapContainer.hidden = false;
+    resultsContainer.hidden = true;
+
+    mapViewButton.classList.add("primary-button");
+    mapViewButton.classList.remove("secondary-button");
+
+    listViewButton.classList.add("secondary-button");
+    listViewButton.classList.remove("primary-button");
+
+    initializeRepairMap();
+
+    if (repairMap) {
+        setTimeout(() => repairMap.invalidateSize(), 100);
+    }
+}
+
+function showListView() {
+    mapContainer.hidden = true;
+    resultsContainer.hidden = false;
+
+    listViewButton.classList.add("primary-button");
+    listViewButton.classList.remove("secondary-button");
+
+    mapViewButton.classList.add("secondary-button");
+    mapViewButton.classList.remove("primary-button");
+}
+
+mapViewButton.addEventListener("click", showMapView);
+listViewButton.addEventListener("click", showListView);
     const clean = value => String(value ?? "").trim();
 
     const normalize = value =>
