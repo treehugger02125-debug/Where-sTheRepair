@@ -621,13 +621,13 @@ listViewButton.addEventListener("click", showListView);
     }
 
     function runSearch() {
-        const matches = businesses
-            .filter(matchesFilters)
-            .sort((a, b) => scoreBusiness(b) - scoreBusiness(a));
+    const matches = businesses
+        .filter(matchesFilters)
+        .sort((a, b) => scoreBusiness(b) - scoreBusiness(a));
 
-        displayBusinesses(matches);
-    }
-
+    displayBusinesses(matches);
+    updateRepairMap(matches);
+}
     categoryFilter.addEventListener("change", () => {
         populateManufacturers();
         populateRepairTypes();
