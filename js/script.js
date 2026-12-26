@@ -38,7 +38,7 @@ function initializeRepairMap() {
         maxZoom: 19
     }).addTo(repairMap);
 
-    mapMarkers = L.layerGroup().addTo(repairMap);
+    mapMarkers = L.featureGroup().addTo(repairMap);
 }
 
 function updateRepairMap(list) {
