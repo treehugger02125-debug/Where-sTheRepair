@@ -67,21 +67,28 @@ function updateRepairMap(list) {
         ]);
 
         const popup = document.createElement("div");
-        const name = document.createElement("strong");
-        const address = document.createElement("p");
+popup.className = "map-popup";
 
-        name.textContent = business.business_name;
+const name = document.createElement("strong");
+name.textContent = business.business_name;
 
-        address.textContent = [
-            business.street_address,
-            business.city,
-            business.state,
-            business.zip_code
-        ].filter(Boolean).join(", ");
+const address = document.createElement("p");
+address.textContent = [
+    business.street_address,
+    business.city,
+    business.state,
+    business.zip_code
+].filter(Boolean).join(", ");
 
-        popup.append(name, address);
-        marker.bindPopup(popup);
-        mapMarkers.addLayer(marker);
+const detailsLink = document.createElement("a");
+detailsLink.textContent = "View Business Details →";
+detailsLink.href = `business.html?id=${encodeURIComponent(business.business_id)}`;
+detailsLink.className = "business-link";
+
+popup.append(name, address, detailsLink);
+
+marker.bindPopup(popup);
+mapMarkers.addLayer(marker);
     });
 
     if (locatedBusinesses.length > 0) {
