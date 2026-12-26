@@ -129,6 +129,9 @@ function showListView() {
 
     mapViewButton.classList.add("secondary-button");
     mapViewButton.classList.remove("primary-button");
+
+    listViewButton.setAttribute("aria-pressed", "true");
+    mapViewButton.setAttribute("aria-pressed", "false");
 }
 
 mapViewButton.addEventListener("click", showMapView);
