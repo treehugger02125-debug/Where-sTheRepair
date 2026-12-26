@@ -110,6 +110,9 @@ function showMapView() {
     listViewButton.classList.add("secondary-button");
     listViewButton.classList.remove("primary-button");
 
+    mapViewButton.setAttribute("aria-pressed", "true");
+    listViewButton.setAttribute("aria-pressed", "false");
+
     initializeRepairMap();
 
     if (repairMap) {
