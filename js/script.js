@@ -709,5 +709,6 @@ card.appendChild(detailsLink);
         }
     }
 
-    loadBusinesses();
+    showMapView();
+loadBusinesses();
 });
