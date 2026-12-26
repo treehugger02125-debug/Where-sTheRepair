@@ -7,7 +7,7 @@
     "zip_code": "02122",
     "street_address": "248 Bowdoin St",
     "latitude": 42.306461,
-"longitude": -71.067078,
+    "longitude": -71.067078,
     "phone": "617-282-1617",
     "website": "",
     "repair_categories": [
@@ -21,7 +21,8 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-07",
-    "source": "Google Maps"
+    "source": "Google Maps",
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "SE001",
@@ -31,7 +32,7 @@
     "zip_code": "02124",
     "street_address": "247 Talbot Ave",
     "latitude": 42.291365,
-"longitude": -71.075966,
+    "longitude": -71.075966,
     "phone": "617-265-6601",
     "website": "https://summitsell.com",
     "email": "sales@summitsell.com",
@@ -52,7 +53,8 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-07",
-    "source": "SummitSell.com"
+    "source": "SummitSell.com",
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "IFW001",
@@ -82,7 +84,10 @@
     "warranty_information": "Warranty advertised; duration and terms need confirmation.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://www.ifixphoneswaltham.com/"
+    "source": "Official website: https://www.ifixphoneswaltham.com/",
+    "latitude": 42.366262,
+    "longitude": -71.237832,
+    "coordinate_source_note": "Address/building coordinate from property listing at 580 Moody St; suite-level entrance not confirmed."
   },
   {
     "business_id": "SC001",
@@ -115,7 +120,10 @@
     "warranty_information": "90-day warranty on parts and labor for repairs.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://somervillecommunications.com/"
+    "source": "Official website: https://somervillecommunications.com/",
+    "latitude": 42.3863501,
+    "longitude": -71.0803298,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "FNR001",
@@ -164,7 +172,10 @@
     "warranty_information": "Lifetime warranty on screen repairs; 90-day warranty on many other repairs.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official Boston location page: https://fixnrepair.org/boston/ lists (857) 256-1999; the locations directory lists (857) 767-9692. Phone left blank pending confirmation."
+    "source": "Official Boston location page: https://fixnrepair.org/boston/ lists (857) 256-1999; the locations directory lists (857) 767-9692. Phone left blank pending confirmation.",
+    "latitude": 42.3395,
+    "longitude": -71.0792,
+    "coordinate_source_note": "Business geolocation listing for 169B W Springfield St; rounded to 4 decimals."
   },
   {
     "business_id": "SCT001",
@@ -195,7 +206,10 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Google Business Profile reviews and third-party business directories"
+    "source": "Google Business Profile reviews and third-party business directories",
+    "latitude": 42.3161118,
+    "longitude": -71.0984458,
+    "coordinate_source_note": "Third-party business directory coordinate for 1951 Columbus Ave."
   },
   {
     "business_id": "CPRBB001",
@@ -240,7 +254,10 @@
     "warranty_information": "Limited lifetime warranty advertised by CPR; coverage and exclusions are subject to CPR's published warranty terms.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official CPR location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900813"
+    "source": "Official CPR location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900813",
+    "latitude": 42.350134,
+    "longitude": -71.08146,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "CPRDT001",
@@ -283,7 +300,10 @@
     "warranty_information": "Limited lifetime warranty advertised by CPR; coverage and exclusions are subject to CPR's published warranty terms.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official CPR Boston Downtown location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900812"
+    "source": "Official CPR Boston Downtown location page: https://www.cellphonerepair.com/locations/store/cpr-boston-ma-900812",
+    "latitude": 42.3579414,
+    "longitude": -71.0581423,
+    "coordinate_source_note": "Third-party business directory coordinate for 243 Washington St."
   },
   {
     "business_id": "UBF001",
@@ -320,7 +340,8 @@
     "warranty_information": "One-year limited warranty advertised; confirm coverage and exclusions.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official uBreakiFix Boston location page: https://www.ubreakifix.com/locations/bostonma"
+    "source": "Official uBreakiFix Boston location page: https://www.ubreakifix.com/locations/bostonma",
+    "coordinate_status": "Needs coordinate verification; no coordinate inserted to avoid guessing."
   },
   {
     "business_id": "CELL001",
@@ -359,7 +380,8 @@
     "warranty_information": "30-day warranty advertised on premium-quality parts; specific repair coverage varies.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official homepage and location page: https://celltronicboston.com/ and https://celltronicboston.com/location. Some secondary pages show different contact numbers; main homepage/location page list 857-201-3000."
+    "source": "Official homepage and location page: https://celltronicboston.com/ and https://celltronicboston.com/location. Some secondary pages show different contact numbers; main homepage/location page list 857-201-3000.",
+    "coordinate_status": "Needs coordinate verification; no coordinate inserted to avoid guessing."
   },
   {
     "business_id": "MTELO001",
@@ -409,7 +431,10 @@
     "warranty_information": "Six-month screen warranty and three-month warranty on batteries, charging ports and cameras; exclusions apply.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/"
+    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/",
+    "latitude": 42.3381973348,
+    "longitude": -71.1064811755,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "MTEPR001",
@@ -459,7 +484,10 @@
     "warranty_information": "Six-month screen warranty and three-month warranty on batteries, charging ports and cameras; exclusions apply.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/"
+    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/",
+    "latitude": 42.3484548,
+    "longitude": -71.0823117,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "MTECA001",
@@ -509,7 +537,10 @@
     "warranty_information": "Six-month screen warranty and three-month warranty on batteries, charging ports and cameras; exclusions apply.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/"
+    "source": "Official locations page: https://mobiletechexpert.com/locations/ ; services and warranty: https://mobiletechexpert.com/",
+    "latitude": 42.3646583557,
+    "longitude": -71.1048660278,
+    "coordinate_source_note": "Address/building coordinate for 10 Magazine St; source identifies a different unit in same building."
   },
   {
     "business_id": "IFOW001",
@@ -552,7 +583,10 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://www.ifixonwheelz.com/ lists (706) 399-9993 and says the shop is open; a local business listing shows a different number, so confirm directly."
+    "source": "Official website: https://www.ifixonwheelz.com/ lists (706) 399-9993 and says the shop is open; a local business listing shows a different number, so confirm directly.",
+    "latitude": 42.3713302612,
+    "longitude": -71.0820236206,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "TECHR001",
@@ -590,7 +624,8 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official TechRescue website (devices, hours and location): https://techrescue.com/"
+    "source": "Official TechRescue website (devices, hours and location): https://techrescue.com/",
+    "coordinate_status": "Needs coordinate verification; no coordinate inserted to avoid guessing."
   },
   {
     "business_id": "TEX001",
@@ -634,7 +669,10 @@
     "warranty_information": "Website advertises a 15-day warranty on products sold; repair warranty terms not stated.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website: https://techexchangeusa.com/"
+    "source": "Official website: https://techexchangeusa.com/",
+    "latitude": 42.4076155,
+    "longitude": -71.0570879,
+    "coordinate_source_note": "Google Maps directions destination coordinate for 33 Norwood St."
   },
   {
     "business_id": "SOMC001",
@@ -659,7 +697,10 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Local business listing and customer review summaries; direct business confirmation recommended."
+    "source": "Local business listing and customer review summaries; direct business confirmation recommended.",
+    "latitude": 42.37826,
+    "longitude": -71.09244,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "BIR001",
@@ -691,7 +732,10 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Harvard Square Business Association listing and local business directory: https://harvardsquare.com/places/boston-iphone-repair-llc/"
+    "source": "Harvard Square Business Association listing and local business directory: https://harvardsquare.com/places/boston-iphone-repair-llc/",
+    "latitude": 42.372463,
+    "longitude": -71.116149,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "REPD001",
@@ -720,7 +764,10 @@
     "warranty_information": "",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official website and repair page: https://replayd.com/ and https://replayd.com/repairs. Official site lists address, phone and phone/computer/console repair services."
+    "source": "Official website and repair page: https://replayd.com/ and https://replayd.com/repairs. Official site lists address, phone and phone/computer/console repair services.",
+    "latitude": 42.353323,
+    "longitude": -71.135947,
+    "coordinate_source_note": "Roadtrippers map coordinate for 252 Brighton Ave."
   },
   {
     "business_id": "FNRWT001",
@@ -770,7 +817,10 @@
     "warranty_information": "Lifetime warranty on screen repairs advertised; confirm terms for other repairs.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official Fix 'N Repair locations and contact pages: https://fixnrepair.org/our-locations/ and https://fixnrepair.org/contact-us-fix-n-repair/"
+    "source": "Official Fix 'N Repair locations and contact pages: https://fixnrepair.org/our-locations/ and https://fixnrepair.org/contact-us-fix-n-repair/",
+    "latitude": 42.3654708862,
+    "longitude": -71.1846923828,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   },
   {
     "business_id": "FNRNW001",
@@ -814,6 +864,9 @@
     "warranty_information": "Lifetime warranty on screen repairs advertised; confirm terms for other repairs.",
     "verification_status": "Needs review",
     "last_reviewed": "2026-12-09",
-    "source": "Official Fix 'N Repair locations and contact pages: https://fixnrepair.org/our-locations/ and https://fixnrepair.org/contact-us-fix-n-repair/"
+    "source": "Official Fix 'N Repair locations and contact pages: https://fixnrepair.org/our-locations/ and https://fixnrepair.org/contact-us-fix-n-repair/",
+    "latitude": 42.3306884766,
+    "longitude": -71.1921463013,
+    "coordinate_source_note": "Retained from the previous coordinate file; not independently re-verified in this pass."
   }
 ]
