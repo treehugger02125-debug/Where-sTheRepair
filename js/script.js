@@ -557,6 +557,16 @@ listViewButton.addEventListener("click", showListView);
             card.appendChild(
                 createElement("h3", "business-name", business.business_name)
             );
+            const detailsLink = createElement(
+    "a",
+    "business-link",
+    "View Business Details →"
+);
+
+detailsLink.href =
+    `business.html?id=${encodeURIComponent(business.business_id)}`;
+
+card.appendChild(detailsLink);
 
             const status = getBrandStatus(business, selectedBrand);
 
