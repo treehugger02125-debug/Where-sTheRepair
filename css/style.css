@@ -934,12 +934,42 @@ button:focus-visible {
 
 #repairMap {
     width: 100%;
-    height: 480px;
+    height: 650px;
+    min-height: 500px;
     margin: 24px 0;
-    border-radius: 16px;
+    border-radius: 18px;
     border: 1px solid #dce8df;
     overflow: hidden;
     z-index: 1;
+    box-shadow: 0 8px 28px rgba(16, 61, 43, 0.10);
+}
+
+#repairMap[hidden] {
+    display: none;
+}
+
+.leaflet-container {
+    font-family: inherit;
+    z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.leaflet-popup-content {
+    line-height: 1.5;
+}
+
+/* Responsive map sizing */
+
+@media (max-width: 768px) {
+    #repairMap {
+        height: 520px;
+        min-height: 420px;
+        margin: 18px 0;
+    }
+}
 }
 
 #repairMap[hidden] {
